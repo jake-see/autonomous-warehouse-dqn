@@ -19,7 +19,7 @@ class WarehouseEnv(gym.Env):
             low=0, # minimum coord value
             high=self.size - 1, # max coord value
             shape=(2,), # one-dimensional array containing two values
-            dtype=np.float32 # data type compatible with our eventual neural network
+            dtype=np.float32 # floats. data type compatible with our eventual neural network
         )
 
         # internal environment state - stores actual current position of robot
@@ -32,3 +32,19 @@ class WarehouseEnv(gym.Env):
             2: (0, 1), # down
             3: (-1, 0) # left
         }
+
+    # get observation
+    def _get_obs(self):
+        return np.array(self.agent_pos, dtype=np.float32) # return as floats in tuple
+
+    # eventually useful if we need extra info for debugging & evaluation
+    def _get_info(self):
+        return {}
+
+    # restore environment to initial state before new episode
+    def reset(self, seed=None, options=None): # options is a dictionary to pass additional info when resetting
+        super().reset(seed=seed) # seed to reproduce random outcomes.
+
+        self.agent_pos = (0, 0) # initialize agent_pos again. __init__() is called once when environment is created, while reset() is called at the start of every episode. reset() will reset whether the robot is carrying package & # of steps taken.
+
+        return self._get_obs(), self._get_info()
