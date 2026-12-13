@@ -10,8 +10,9 @@ print("Info:", info)
 print("Valid observation:", env.observation_space.contains(obs))
 
 # test movement
-actions = [1, 1, 2, 3, 0, 0] # R, R, D, L, U, U (invalid)
-
+actions = [1, 2, 1, 2, 3] # R, D (hit shelf), R, D, L (hit shelf)
+ 
 for action in actions:
     obs, reward, terminated, truncated, info = env.step(action)
-    print(f"Action: {action}, Observation: {obs}")
+    print(f"Action: {action}, Observation: {obs}, Reward: {reward}")
+    

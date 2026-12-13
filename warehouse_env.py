@@ -10,6 +10,7 @@ class WarehouseEnv(gym.Env):
         super().__init__()
 
         self.size = size
+        self.obstacles = self._generate_obstacles() # initialize obstacles (shelves)
 
         # action space
         self.action_space = spaces.Discrete(4) # tells Gynmasium there are 4 possible discrete actions
@@ -60,13 +61,28 @@ class WarehouseEnv(gym.Env):
         new_x = x + dx
         new_y = y + dy
 
-        # validate movement (stay within boundaries)
-        if 0 <= new_x < self.size and 0 <= new_y < self.size:
+        # validate movement 
+        if (
+            0 <= new_x < self.size # stay within grid
+            and 0 <= new_y < self.size # stay within grid
+            and (new_x, new_y) not in self.obstacles # not colliding with shelf
+        ):
             self.agent_pos = (new_x, new_y)
-
-        reward = -0.1
+            reward = -0.1
+        else:
+            reward = -1.0 # stay stationary and incur larger penalty
+        
         terminated = False
         truncated = False
 
         # return all 5 required values
         return self._get_obs(), reward, terminated, truncated, self._get_info() # obs = updated robot coords, reward = feedback for taking action, terminated = task ended naturally, truncated = external episode limit reached, info = additional info
+    
+    # define obstacles (6 shelves currently, fixed position)
+    def _generate_obstacles(self):
+        return {
+            (1, 1), (1, 2), (1, 3),
+            (4, 1), (4, 2), (4, 3)
+        }
+        
+    
