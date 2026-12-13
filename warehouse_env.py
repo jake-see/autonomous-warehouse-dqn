@@ -35,7 +35,7 @@ class WarehouseEnv(gym.Env):
 
     # get observation
     def _get_obs(self):
-        return np.array(self.agent_pos, dtype=np.float32) # return as floats in tuple
+        return np.array(self.agent_pos, dtype=np.float32) # return as floats in numpy array
 
     # eventually useful if we need extra info for debugging & evaluation
     def _get_info(self):
@@ -48,3 +48,25 @@ class WarehouseEnv(gym.Env):
         self.agent_pos = (0, 0) # initialize agent_pos again. __init__() is called once when environment is created, while reset() is called at the start of every episode. reset() will reset whether the robot is carrying package & # of steps taken.
 
         return self._get_obs(), self._get_info()
+    
+    # step - how environment responds to agent's actions (RL state transition and reward mechanisms)
+    def step(self, action):
+        # translate action to movement
+        dx, dy = self.action_to_direction[action] 
+
+        x, y = self.agent_pos # current position
+        
+        # calculate proposed new position
+        new_x = x + dx
+        new_y = y + dy
+
+        # validate movement (stay within boundaries)
+        if 0 <= new_x < self.size and 0 <= new_y < self.size:
+            self.agent_pos = (new_x, new_y)
+
+        reward = -0.1
+        terminated = False
+        truncated = False
+
+        # return all 5 required values
+        return self._get_obs(), reward, terminated, truncated, self._get_info() # obs = updated robot coords, reward = feedback for taking action, terminated = task ended naturally, truncated = external episode limit reached, info = additional info
