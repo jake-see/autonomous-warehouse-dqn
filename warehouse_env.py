@@ -11,15 +11,21 @@ class WarehouseEnv(gym.Env):
 
         self.size = size
         self.obstacles = self._generate_obstacles() # initialize obstacles (shelves)
+        self.package_pos = (self.size - 1, 0) # initialize original package pickup position
+        self.destination_pos = (self.size - 1, self.size - 1) # intialize delivery destination
+        self.carrying_package = False # whether currently carrying package
 
         # action space
         self.action_space = spaces.Discrete(4) # tells Gynmasium there are 4 possible discrete actions
 
+        
         # observation space - describes what info (observation) the agent can receive and its allowable range
         self.observation_space = spaces.Box(
-            low=0, # minimum coord value
-            high=self.size - 1, # max coord value
-            shape=(2,), # one-dimensional array containing two values
+            low=np.zeros(7, dtype=np.float32), # minimum coord values (array of 0s)
+            high=np.array(
+                [self.size - 1] * 6 + [1], # max coord values are [5, 5, 5, 5, 5, 5, 1]
+                dtype=np.float32
+            ),
             dtype=np.float32 # floats. data type compatible with our eventual neural network
         )
 
@@ -37,6 +43,15 @@ class WarehouseEnv(gym.Env):
     # get observation
     def _get_obs(self):
         return np.array(self.agent_pos, dtype=np.float32) # return as floats in numpy array
+    
+    # get observation
+    def _get_obs(self):
+        return np.array([ # * operator unpacks elements of each tuple
+            *self.agent_pos, # 2 elements (coords)
+            *self.package_pos, # 2 elements (coords)
+            *self.destination_pos, # 2 elements (coords)
+            int(self.carrying_package) # 1 or 0
+        ], dtype=np.float32)
 
     # eventually useful if we need extra info for debugging & evaluation
     def _get_info(self):
@@ -47,6 +62,8 @@ class WarehouseEnv(gym.Env):
         super().reset(seed=seed) # seed to reproduce random outcomes.
 
         self.agent_pos = (0, 0) # initialize agent_pos again. __init__() is called once when environment is created, while reset() is called at the start of every episode. reset() will reset whether the robot is carrying package & # of steps taken.
+
+        self.carrying_package = False # reset carrying status
 
         return self._get_obs(), self._get_info()
     
@@ -72,8 +89,19 @@ class WarehouseEnv(gym.Env):
         else:
             reward = -1.0 # stay stationary and incur larger penalty
         
-        terminated = False
-        truncated = False
+        # initialize stop status (default False since most actions don't end an episode)
+        terminated = False # True when robot successfully delivers package
+        truncated = False # True when robot reaches max number of allowed steps, regardless of task completion
+        
+        # Package pickup
+        if not self.carrying_package and self.agent_pos == self.package_pos:
+            self.carrying_package = True
+            reward = 5.0
+
+        # Package delivery
+        if self.carrying_package and self.agent_pos == self.destination_pos:
+            reward = 20.0
+            terminated = True
 
         # return all 5 required values
         return self._get_obs(), reward, terminated, truncated, self._get_info() # obs = updated robot coords, reward = feedback for taking action, terminated = task ended naturally, truncated = external episode limit reached, info = additional info
