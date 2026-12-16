@@ -75,33 +75,6 @@ def optimize_model(batch_size=64, gamma=0.99): # discount factor is 0.99, so con
 
     return loss.item()
 
-### ---------------- Testing --------------------------- ###
-
-## test network initliazation
-# print(online_network)
-# print("Target network initialized.")
-
-## test optimization function
-obs, info = env.reset()
-
-for _ in range(64):
-    action = select_action(online_network, obs, epsilon=1.0)
-
-    next_obs, reward, terminated, truncated, info = env.step(action)
-
-    buffer.push(obs, action, reward, next_obs, terminated)
-
-    obs = next_obs
-
-    if terminated or truncated:
-        obs, info = env.reset()
-
-loss = optimize_model()
-
-print("Training loss:", loss)
-
-### ----------------- End of Testing ---------------------- ###
-
 ## define training hyperparameters
 num_episodes = 500
 
