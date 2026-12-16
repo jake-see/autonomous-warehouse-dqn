@@ -5,7 +5,7 @@ import numpy as np
 # create class that inherits functionality & interface of Gymnasium's base environment class
 class WarehouseEnv(gym.Env):
 
-    def __init__(self, size=6, max_steps=100): 
+    def __init__(self, size=6, max_steps=100, randomize=False): 
         # call parent class's constructor
         super().__init__()
 
@@ -16,6 +16,7 @@ class WarehouseEnv(gym.Env):
         self.carrying_package = False # whether currently carrying package
         self.max_steps = max_steps # max episode length
         self.steps = 0
+        self.randomize = randomize # randomize start, parcel, and delivery location.
 
         # action space
         self.action_space = spaces.Discrete(4) # tells Gynmasium there are 4 possible discrete actions
@@ -57,14 +58,30 @@ class WarehouseEnv(gym.Env):
             "steps": self.steps
         }
 
+    
+    def reset(self, seed=None, options=None): 
+        super().reset(seed=seed) 
+
+        self.agent_pos = (0, 0) 
+
+        self.carrying_package = False 
+
+        self.steps = 0 
+
+        return self._get_obs(), self._get_info()
+
     # restore environment to initial state before new episode
     def reset(self, seed=None, options=None): # options is a dictionary to pass additional info when resetting
         super().reset(seed=seed) # seed to reproduce random outcomes.
 
-        self.agent_pos = (0, 0) # initialize agent_pos again. __init__() is called once when environment is created, while reset() is called at the start of every episode. reset() will reset whether the robot is carrying package & # of steps taken.
+        if self.randomize:
+            self._randomize_positions()
+        else:
+            self.agent_pos = (0, 0) # initialize agent_pos again. __init__() is called once when environment is created, while reset() is called at the start of every episode. reset() will reset whether the robot is carrying package & # of steps taken.
+            self.package_pos = (self.size - 1, 0)
+            self.destination_pos = (self.size - 1, self.size - 1)
 
         self.carrying_package = False # reset carrying status
-
         self.steps = 0 # each episode must have its own step counter
 
         return self._get_obs(), self._get_info()
@@ -120,5 +137,26 @@ class WarehouseEnv(gym.Env):
             (1, 1), (1, 2), (1, 3),
             (4, 1), (4, 2), (4, 3)
         }
+
+    # identify available positions
+    def _randomize_positions(self):
+
+        # prevent the robot, package and destination from spawning inside obstacles
+        free_positions = [
+            (x, y)
+            for x in range(self.size)
+            for y in range(self.size)
+            if (x, y) not in self.obstacles
+        ]
+
+        indices = self.np_random.choice( # self.np_random is gymnasium's built in RNG, so we can reproduce configurations using seeds.
+            len(free_positions),
+            size=3,
+            replace=False # ensures that all three positions are distinct
+        )
+
+        self.agent_pos = free_positions[indices[0]]
+        self.package_pos = free_positions[indices[1]]
+        self.destination_pos = free_positions[indices[2]]
         
     
