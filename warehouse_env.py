@@ -58,18 +58,6 @@ class WarehouseEnv(gym.Env):
             "steps": self.steps
         }
 
-    
-    def reset(self, seed=None, options=None): 
-        super().reset(seed=seed) 
-
-        self.agent_pos = (0, 0) 
-
-        self.carrying_package = False 
-
-        self.steps = 0 
-
-        return self._get_obs(), self._get_info()
-
     # restore environment to initial state before new episode
     def reset(self, seed=None, options=None): # options is a dictionary to pass additional info when resetting
         super().reset(seed=seed) # seed to reproduce random outcomes.
