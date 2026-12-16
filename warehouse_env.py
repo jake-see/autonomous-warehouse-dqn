@@ -5,15 +5,17 @@ import numpy as np
 # create class that inherits functionality & interface of Gymnasium's base environment class
 class WarehouseEnv(gym.Env):
 
-    def __init__(self, size=6):
+    def __init__(self, size=6, max_steps=100): 
         # call parent class's constructor
         super().__init__()
 
-        self.size = size
+        self.size = size # size of grid
         self.obstacles = self._generate_obstacles() # initialize obstacles (shelves)
         self.package_pos = (self.size - 1, 0) # initialize original package pickup position
         self.destination_pos = (self.size - 1, self.size - 1) # intialize delivery destination
         self.carrying_package = False # whether currently carrying package
+        self.max_steps = max_steps # max episode length
+        self.steps = 0
 
         # action space
         self.action_space = spaces.Discrete(4) # tells Gynmasium there are 4 possible discrete actions
@@ -55,7 +57,9 @@ class WarehouseEnv(gym.Env):
 
     # eventually useful if we need extra info for debugging & evaluation
     def _get_info(self):
-        return {}
+        return {
+            "steps": self.steps
+        }
 
     # restore environment to initial state before new episode
     def reset(self, seed=None, options=None): # options is a dictionary to pass additional info when resetting
@@ -65,10 +69,14 @@ class WarehouseEnv(gym.Env):
 
         self.carrying_package = False # reset carrying status
 
+        self.steps = 0 # each episode must have its own step counter
+
         return self._get_obs(), self._get_info()
     
     # step - how environment responds to agent's actions (RL state transition and reward mechanisms)
     def step(self, action):
+        self.steps += 1 # every action counts as a step
+
         # translate action to movement
         dx, dy = self.action_to_direction[action] 
 
@@ -102,6 +110,10 @@ class WarehouseEnv(gym.Env):
         if self.carrying_package and self.agent_pos == self.destination_pos:
             reward = 20.0
             terminated = True
+
+        # check episode limit
+        if self.steps >= self.max_steps and not terminated: # not terminated so that successful delivery is a successful termination rather than a timeout
+            truncated = True
 
         # return all 5 required values
         return self._get_obs(), reward, terminated, truncated, self._get_info() # obs = updated robot coords, reward = feedback for taking action, terminated = task ended naturally, truncated = external episode limit reached, info = additional info
