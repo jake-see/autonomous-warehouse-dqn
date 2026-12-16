@@ -12,12 +12,23 @@ Training metrics:
  - Shortest delivery: minimum steps taken to successfully deliver.
  - Average steps per delivery: mean steps across successful deliveries.
 
-run: python -u plot_results.py | tee training_summary.txt
+Run:
+randomized:
+python -u plot_results.py randomized | tee results/randomized/training_summary.txt
+
+fixed:
+python -u plot_results.py fixed | tee results/fixed/training_summary.txt
 """
 import numpy as np
 import matplotlib.pyplot as plt
+import sys
+from pathlib import Path
 
-data = np.load("training_results.npz")
+experiment = sys.argv[1] if len(sys.argv) > 1 else "fixed"
+
+output_dir = Path("results") / experiment
+
+data = np.load(output_dir / "training_results.npz")
 
 rewards = data["rewards"]
 successes = data["successes"]
@@ -74,7 +85,7 @@ def moving_average(values, window=20):
 
 
 episodes = np.arange(1, num_episodes + 1)
-window = 20
+window = 100 if experiment == "randomized" else 20
 smoothed_episodes = episodes[window - 1:]
 
 # Episode rewards
@@ -82,13 +93,14 @@ plt.figure()
 plt.plot(episodes, rewards, alpha=0.25, label="Episode reward")
 plt.plot(smoothed_episodes, moving_average(rewards, window),
          label="Moving average")
-plt.axhline(24.2, linestyle="--", label="Optimal reward")
+if experiment == "fixed":
+    plt.axhline(24.2, linestyle="--", label="Optimal reward")
 plt.xlabel("Episode")
 plt.ylabel("Total reward")
 plt.title("DQN Training Rewards")
 plt.legend()
 plt.tight_layout()
-plt.savefig("results/training_rewards.png", dpi=300)
+plt.savefig(output_dir / "training_rewards.png", dpi=300)
 
 # Delivery success rate
 plt.figure()
@@ -99,18 +111,19 @@ plt.ylabel("Success rate (%)")
 plt.title("Delivery Success Rate")
 plt.ylim(0, 105)
 plt.tight_layout()
-plt.savefig("results/training_success.png", dpi=300)
+plt.savefig(output_dir / "training_success.png", dpi=300)
 
 # Delivery efficiency
 plt.figure()
 plt.scatter(episodes[successes == 1], successful_steps,
             alpha=0.3, s=10, label="Successful deliveries")
-plt.axhline(10, linestyle="--", label="Optimal delivery")
+if experiment == "fixed":
+    plt.axhline(10, linestyle="--", label="Optimal delivery")
 plt.xlabel("Episode")
 plt.ylabel("Steps per successful delivery")
 plt.title("Delivery Efficiency")
 plt.legend()
 plt.tight_layout()
-plt.savefig("results/training_efficiency.png", dpi=300)
+plt.savefig(output_dir / "training_efficiency.png", dpi=300)
 
 plt.show()
