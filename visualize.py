@@ -1,15 +1,29 @@
 import numpy as np
 import matplotlib.pyplot as plt
+import sys
 
 from matplotlib.patches import Rectangle
 from matplotlib.animation import FuncAnimation, PillowWriter
 from pathlib import Path
 from warehouse_env import WarehouseEnv
 
+"""
+Visualizations for Evaluation Tasks
+
+run:
+for i in 1 2 3; do
+    python visualize.py "results/randomized/evaluation_trajectory_${i}.npy"
+done
+"""
+
 ## Create environment to retrieve warehouse dimensions and obstacle positions
 
 # Load evaluation trajectory
-trajectory = np.load("evaluation_trajectory.npy")
+trajectory_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(
+    "results/fixed/evaluation_trajectory.npy"
+)
+
+trajectory = np.load(trajectory_path)
 
 env = WarehouseEnv()
 
@@ -98,11 +112,17 @@ animation = FuncAnimation(
 # Save animation as GIF
 Path("results").mkdir(exist_ok=True)
 
-animation.save(
-    "results/delivery_demo.gif",
-    writer=PillowWriter(fps=2) # 2 frames per second in the GIF
+gif_path = trajectory_path.with_name(
+    trajectory_path.stem.replace("evaluation_trajectory", "delivery_demo")
+    + ".gif"
 )
 
-print("Delivery animation saved.")
+animation.save(
+    gif_path,
+    writer=PillowWriter(fps=2)
+)
+
+print(f"Delivery animation saved to {gif_path}")
 
 plt.show()
+# plt.close(fig) # if we want to skip the interaction window and just save the GIFs

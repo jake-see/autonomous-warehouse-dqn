@@ -29,6 +29,8 @@ seen_configurations = set(
     map(tuple, data["configurations"]) # convert training configurations into a set so we can efficiently check whether a newly generated task was encountered during training
 )
 
+demo_count = 0 # number of demonstrations to visualize with GIFs
+
 ## Evaluation loop
 num_episodes = 200
 
@@ -59,14 +61,27 @@ while len(successes) < num_episodes:
     total_reward = 0
     done = False
 
+    trajectory = [obs.copy()]
+
     while not done:
 
         action = select_action(model, obs, epsilon=0.0) # use same trained network across all 200 new tasks, without updating parameters
 
         obs, reward, terminated, truncated, info = env.step(action)
 
+        trajectory.append(obs.copy()) # save observation
+
         total_reward += reward
         done = terminated or truncated
+
+    # Save the first three successful delivery trajectories
+    if terminated and demo_count < 3:
+        demo_count += 1
+
+        np.save(
+            f"results/randomized/evaluation_trajectory_{demo_count}.npy", # save observations
+            np.array(trajectory)
+        )
 
     rewards.append(total_reward)
     successes.append(int(terminated))
