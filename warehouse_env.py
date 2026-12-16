@@ -41,10 +41,6 @@ class WarehouseEnv(gym.Env):
             2: (0, 1), # down
             3: (-1, 0) # left
         }
-
-    # get observation
-    def _get_obs(self):
-        return np.array(self.agent_pos, dtype=np.float32) # return as floats in numpy array
     
     # get observation
     def _get_obs(self):
