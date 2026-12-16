@@ -15,3 +15,13 @@ print("Observation:", obs_tensor)
 print("Q-values:", q_values)
 print("Output shape:", q_values.shape)
 print("Greedy action:", q_values.argmax().item())
+
+from dqn import select_action
+
+print("Pure exploration:")
+for _ in range(10):
+    print(select_action(model, obs, epsilon=1.0))
+
+print("Pure exploitation:")
+for _ in range(10):
+    print(select_action(model, obs, epsilon=0.0))
