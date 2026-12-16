@@ -1,13 +1,26 @@
 import torch
 import torch.nn as nn
 import numpy as np
+import random
+from pathlib import Path
 
 from warehouse_env import WarehouseEnv
 from dqn import QNetwork, ReplayBuffer, select_action
 
+"""
+run: time python -u train.py | tee randomized_training_log.txt
+"""
+
 torch.set_num_threads(1) # CPU optimization. small NN, so this reduces overhead of multithreaded computation.
 
-env = WarehouseEnv()
+# reproducibility
+seed = 42
+
+random.seed(seed)
+np.random.seed(seed)
+torch.manual_seed(seed)
+
+env = WarehouseEnv(randomize=True) # if randomize=True, every call to env.reset() generates new delivery task
 
 ### initialize network
 online_network = QNetwork() # predicts the Q-value of the action taken (output Q-values of current state)
@@ -76,11 +89,11 @@ def optimize_model(batch_size=64, gamma=0.99): # discount factor is 0.99, so con
     return loss.item()
 
 ## define training hyperparameters
-num_episodes = 500
+num_episodes = 5000
 
 epsilon = 1.0
 epsilon_min = 0.05
-epsilon_decay = 0.985
+epsilon_decay = 0.999
 
 target_update_frequency = 250
 total_steps = 0
@@ -88,11 +101,15 @@ total_steps = 0
 episode_rewards = []
 episode_successes = []
 episode_steps = []
+training_configurations = []
 
 ## training loop
 for episode in range(num_episodes):
 
-    obs, info = env.reset()
+    obs, info = env.reset(seed=seed if episode == 0 else None) # only seed first episode so we get a reproducible sequence of different configurations. if same seed every time, then same configuration every time, defeating purpose of randomization.
+    training_configurations.append(obs[:6].copy()) # record training configurations. first six observation features represent the starting pos, package pos, and destination pos. useful to exclude training configurations from evaluation.
+    assert len(training_configurations) == episode + 1 
+
     total_reward = 0
     done = False
 
@@ -126,22 +143,33 @@ for episode in range(num_episodes):
     # Reduce exploration
     epsilon = max(epsilon_min, epsilon * epsilon_decay) # gradually reduce exploration as training progresses. retain minimuim of 5% throughout training.
 
-    if (episode + 1) % 20 == 0:
+    if (episode + 1) % 100 == 0:
         print(
             f"Episode: {episode + 1}/{num_episodes}, "
-            f"Avg reward: {np.mean(episode_rewards[-20:]):.2f}, "
-            f"Success rate: {np.mean(episode_successes[-20:]):.1%}, "
+            f"Avg reward: {np.mean(episode_rewards[-100:]):.2f}, "
+            f"Success rate: {np.mean(episode_successes[-100:]):.1%}, "
             f"Epsilon: {epsilon:.3f}"
         )
 
+
+# Verify that every training configuration was recorded
+assert len(training_configurations) == num_episodes
+
 ## save trained model and results
-torch.save(online_network.state_dict(), "warehouse_dqn.pth") # warehouse_dqn.pth stores the trained network's weights and biases
+output_dir = Path("results/randomized")
+output_dir.mkdir(parents=True, exist_ok=True)
+
+torch.save(
+    online_network.state_dict(),
+    output_dir / "warehouse_dqn.pth" # warehouse_dqn.pth stores the trained network's weights and biases
+)
 
 np.savez(
-    "training_results.npz", # training_results.npz stores the training statistics for plotting and evaluation. .npz is a numpy archive containing multiple named numpy arrays
+    output_dir / "training_results.npz", # training_results.npz stores the training statistics for plotting and evaluation. .npz is a numpy archive containing multiple named numpy arrays
     rewards=episode_rewards,
     successes=episode_successes,
-    steps=episode_steps
+    steps=episode_steps,
+    configurations=training_configurations
 )
 
 print("Training complete. Model and results saved.")
