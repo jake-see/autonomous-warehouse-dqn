@@ -5,6 +5,8 @@ import numpy as np
 from warehouse_env import WarehouseEnv
 from dqn import QNetwork, ReplayBuffer, select_action
 
+torch.set_num_threads(1) # CPU optimization. small NN, so this reduces overhead of multithreaded computation.
+
 env = WarehouseEnv()
 
 ### initialize network
@@ -97,3 +99,76 @@ for _ in range(64):
 loss = optimize_model()
 
 print("Training loss:", loss)
+
+### ----------------- End of Testing ---------------------- ###
+
+## define training hyperparameters
+num_episodes = 500
+
+epsilon = 1.0
+epsilon_min = 0.05
+epsilon_decay = 0.985
+
+target_update_frequency = 250
+total_steps = 0
+
+episode_rewards = []
+episode_successes = []
+episode_steps = []
+
+## training loop
+for episode in range(num_episodes):
+
+    obs, info = env.reset()
+    total_reward = 0
+    done = False
+
+    while not done:
+
+        action = select_action(online_network, obs, epsilon)
+
+        next_obs, reward, terminated, truncated, info = env.step(action)
+
+        buffer.push(obs, action, reward, next_obs, terminated)
+
+        optimize_model()
+
+        obs = next_obs
+        total_reward += reward
+        total_steps += 1
+
+        done = terminated or truncated
+
+        # Synchronize target network
+        if total_steps % target_update_frequency == 0: 
+            target_network.load_state_dict( # copy the improved online network's parameters into target network
+                online_network.state_dict()
+            )
+
+    # Record episode statistics
+    episode_rewards.append(total_reward)
+    episode_successes.append(int(terminated))
+    episode_steps.append(info["steps"])
+
+    # Reduce exploration
+    epsilon = max(epsilon_min, epsilon * epsilon_decay) # gradually reduce exploration as training progresses. retain minimuim of 5% throughout training.
+
+    if (episode + 1) % 20 == 0:
+        print(
+            f"Episode: {episode + 1}/{num_episodes}, "
+            f"Avg reward: {np.mean(episode_rewards[-20:]):.2f}, "
+            f"Success rate: {np.mean(episode_successes[-20:]):.1%}, "
+            f"Epsilon: {epsilon:.3f}"
+        )
+
+## save trained model and results
+torch.save(online_network.state_dict(), "warehouse_dqn.pth") # warehouse_dqn.pth stores the trained network's weights and biases
+
+np.savez(
+    "training_results.npz", # training_results.npz stores the training statistics for plotting and evaluation. .npz is a numpy archive containing multiple named numpy arrays
+    rewards=episode_rewards,
+    successes=episode_successes,
+    steps=episode_steps
+)
+
+print("Training complete. Model and results saved.")
