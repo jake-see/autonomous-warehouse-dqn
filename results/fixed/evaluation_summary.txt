@@ -1,0 +1,16 @@
+Step:   1 | Position: (1, 0) | Carrying: False | Reward: -0.1
+Step:   2 | Position: (2, 0) | Carrying: False | Reward: -0.1
+Step:   3 | Position: (3, 0) | Carrying: False | Reward: -0.1
+Step:   4 | Position: (4, 0) | Carrying: False | Reward: -0.1
+Step:   5 | Position: (5, 0) | Carrying: True | Reward: 5.0
+Step:   6 | Position: (5, 1) | Carrying: True | Reward: -0.1
+Step:   7 | Position: (5, 2) | Carrying: True | Reward: -0.1
+Step:   8 | Position: (5, 3) | Carrying: True | Reward: -0.1
+Step:   9 | Position: (5, 4) | Carrying: True | Reward: -0.1
+Step:  10 | Position: (5, 5) | Carrying: True | Reward: 20.0
+
+--- Evaluation Results ---
+Successful delivery: True
+Total reward: 24.20
+Total steps: 10
+Truncated: False

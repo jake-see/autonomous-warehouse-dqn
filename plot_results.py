@@ -1,5 +1,5 @@
 """
-For reading training results (training_results.npz)
+For reading TRAINING results (training_results.npz)
 
 Analyze training results by calculating overall performance metrics and tracking learning progression across episodes.
 Generate and save plots for episode rewards, delivery success rate, and delivery efficiency to evaluate the agent's learning performance.

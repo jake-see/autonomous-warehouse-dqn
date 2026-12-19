@@ -1,0 +1,14 @@
+
+--- Randomized Evaluation Results ---
+Evaluation episodes: 200
+Successful deliveries: 177
+Success rate: 88.50%
+Average reward: 17.54
+Average steps per episode: 19.82
+Average delivery steps: 9.40
+
+--- Path Optimality Results ---
+Average optimal steps: 9.37
+Optimal delivery rate: 98.31%
+Average excess steps: 0.03
+Average path efficiency: 99.68%

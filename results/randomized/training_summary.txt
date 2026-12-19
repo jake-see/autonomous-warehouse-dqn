@@ -1,0 +1,112 @@
+
+--- Overall Training Results ---
+Total episodes: 5000
+Successful deliveries: 4682
+Success rate: 93.64%
+Average episode reward: 18.48
+Maximum episode reward: 25.00
+Average steps per episode: 24.27
+Shortest delivery: 2 steps
+Average steps per delivery: 19.13
+
+--- Training Progression ---
+Episodes   1- 50 | Avg reward:  -29.01 | Success rate:  22.0% | Avg delivery steps: 67.55
+Episodes  51-100 | Avg reward:  -18.70 | Success rate:  42.0% | Avg delivery steps: 57.10
+Episodes 101-150 | Avg reward:  -10.65 | Success rate:  54.0% | Avg delivery steps: 51.63
+Episodes 151-200 | Avg reward:  -11.61 | Success rate:  50.0% | Avg delivery steps: 49.32
+Episodes 201-250 | Avg reward:   -9.96 | Success rate:  50.0% | Avg delivery steps: 48.12
+Episodes 251-300 | Avg reward:   -2.71 | Success rate:  74.0% | Avg delivery steps: 58.81
+Episodes 301-350 | Avg reward:    1.19 | Success rate:  74.0% | Avg delivery steps: 48.05
+Episodes 351-400 | Avg reward:    5.58 | Success rate:  82.0% | Avg delivery steps: 48.15
+Episodes 401-450 | Avg reward:    6.26 | Success rate:  80.0% | Avg delivery steps: 42.23
+Episodes 451-500 | Avg reward:    6.69 | Success rate:  80.0% | Avg delivery steps: 38.65
+Episodes 501-550 | Avg reward:   12.93 | Success rate:  94.0% | Avg delivery steps: 36.19
+Episodes 551-600 | Avg reward:    5.80 | Success rate:  78.0% | Avg delivery steps: 42.54
+Episodes 601-650 | Avg reward:   13.39 | Success rate:  88.0% | Avg delivery steps: 28.48
+Episodes 651-700 | Avg reward:   14.54 | Success rate:  92.0% | Avg delivery steps: 33.46
+Episodes 701-750 | Avg reward:   17.09 | Success rate:  92.0% | Avg delivery steps: 20.54
+Episodes 751-800 | Avg reward:   12.90 | Success rate:  84.0% | Avg delivery steps: 24.40
+Episodes 801-850 | Avg reward:   14.10 | Success rate:  90.0% | Avg delivery steps: 31.18
+Episodes 851-900 | Avg reward:   17.43 | Success rate:  94.0% | Avg delivery steps: 26.40
+Episodes 901-950 | Avg reward:   17.70 | Success rate:  98.0% | Avg delivery steps: 29.02
+Episodes 951-1000 | Avg reward:   15.36 | Success rate:  92.0% | Avg delivery steps: 30.04
+Episodes 1001-1050 | Avg reward:   18.71 | Success rate:  96.0% | Avg delivery steps: 23.98
+Episodes 1051-1100 | Avg reward:   17.77 | Success rate:  92.0% | Avg delivery steps: 25.50
+Episodes 1101-1150 | Avg reward:   20.46 | Success rate: 100.0% | Avg delivery steps: 24.16
+Episodes 1151-1200 | Avg reward:   18.36 | Success rate:  96.0% | Avg delivery steps: 27.08
+Episodes 1201-1250 | Avg reward:   20.10 | Success rate:  96.0% | Avg delivery steps: 20.85
+Episodes 1251-1300 | Avg reward:   19.76 | Success rate:  96.0% | Avg delivery steps: 21.40
+Episodes 1301-1350 | Avg reward:   19.50 | Success rate:  96.0% | Avg delivery steps: 20.67
+Episodes 1351-1400 | Avg reward:   20.40 | Success rate:  96.0% | Avg delivery steps: 19.69
+Episodes 1401-1450 | Avg reward:   20.46 | Success rate:  98.0% | Avg delivery steps: 18.41
+Episodes 1451-1500 | Avg reward:   18.37 | Success rate:  94.0% | Avg delivery steps: 24.43
+Episodes 1501-1550 | Avg reward:   21.47 | Success rate:  98.0% | Avg delivery steps: 18.35
+Episodes 1551-1600 | Avg reward:   20.80 | Success rate:  96.0% | Avg delivery steps: 16.60
+Episodes 1601-1650 | Avg reward:   20.13 | Success rate:  96.0% | Avg delivery steps: 21.94
+Episodes 1651-1700 | Avg reward:   21.11 | Success rate: 100.0% | Avg delivery steps: 23.42
+Episodes 1701-1750 | Avg reward:   21.87 | Success rate: 100.0% | Avg delivery steps: 17.24
+Episodes 1751-1800 | Avg reward:   19.64 | Success rate:  94.0% | Avg delivery steps: 21.34
+Episodes 1801-1850 | Avg reward:   19.18 | Success rate:  94.0% | Avg delivery steps: 22.17
+Episodes 1851-1900 | Avg reward:   21.76 | Success rate:  98.0% | Avg delivery steps: 18.90
+Episodes 1901-1950 | Avg reward:   19.45 | Success rate:  94.0% | Avg delivery steps: 17.60
+Episodes 1951-2000 | Avg reward:   21.08 | Success rate:  96.0% | Avg delivery steps: 18.23
+Episodes 2001-2050 | Avg reward:   19.62 | Success rate:  96.0% | Avg delivery steps: 19.27
+Episodes 2051-2100 | Avg reward:   19.97 | Success rate:  94.0% | Avg delivery steps: 19.45
+Episodes 2101-2150 | Avg reward:   22.35 | Success rate: 100.0% | Avg delivery steps: 16.76
+Episodes 2151-2200 | Avg reward:   21.21 | Success rate:  96.0% | Avg delivery steps: 14.62
+Episodes 2201-2250 | Avg reward:   21.05 | Success rate:  96.0% | Avg delivery steps: 18.56
+Episodes 2251-2300 | Avg reward:   22.18 | Success rate:  98.0% | Avg delivery steps: 17.90
+Episodes 2301-2350 | Avg reward:   22.50 | Success rate:  98.0% | Avg delivery steps: 15.67
+Episodes 2351-2400 | Avg reward:   22.33 | Success rate: 100.0% | Avg delivery steps: 18.22
+Episodes 2401-2450 | Avg reward:   21.79 | Success rate: 100.0% | Avg delivery steps: 15.88
+Episodes 2451-2500 | Avg reward:   21.81 | Success rate:  98.0% | Avg delivery steps: 13.04
+Episodes 2501-2550 | Avg reward:   22.20 | Success rate:  96.0% | Avg delivery steps: 14.23
+Episodes 2551-2600 | Avg reward:   21.39 | Success rate:  96.0% | Avg delivery steps: 18.10
+Episodes 2601-2650 | Avg reward:   22.92 | Success rate: 100.0% | Avg delivery steps: 13.24
+Episodes 2651-2700 | Avg reward:   22.57 | Success rate:  98.0% | Avg delivery steps: 16.55
+Episodes 2701-2750 | Avg reward:   23.80 | Success rate: 100.0% | Avg delivery steps: 12.52
+Episodes 2751-2800 | Avg reward:   22.99 | Success rate: 100.0% | Avg delivery steps: 14.70
+Episodes 2801-2850 | Avg reward:   23.04 | Success rate:  98.0% | Avg delivery steps: 11.33
+Episodes 2851-2900 | Avg reward:   23.17 | Success rate: 100.0% | Avg delivery steps: 13.28
+Episodes 2901-2950 | Avg reward:   23.67 | Success rate: 100.0% | Avg delivery steps: 13.54
+Episodes 2951-3000 | Avg reward:   23.28 | Success rate: 100.0% | Avg delivery steps: 14.00
+Episodes 3001-3050 | Avg reward:   22.94 | Success rate:  98.0% | Avg delivery steps: 14.18
+Episodes 3051-3100 | Avg reward:   22.46 | Success rate:  96.0% | Avg delivery steps: 13.27
+Episodes 3101-3150 | Avg reward:   22.83 | Success rate: 100.0% | Avg delivery steps: 14.70
+Episodes 3151-3200 | Avg reward:   23.14 | Success rate:  98.0% | Avg delivery steps: 11.84
+Episodes 3201-3250 | Avg reward:   22.67 | Success rate: 100.0% | Avg delivery steps: 17.92
+Episodes 3251-3300 | Avg reward:   22.27 | Success rate: 100.0% | Avg delivery steps: 16.20
+Episodes 3301-3350 | Avg reward:   23.60 | Success rate: 100.0% | Avg delivery steps: 13.48
+Episodes 3351-3400 | Avg reward:   23.25 | Success rate: 100.0% | Avg delivery steps: 14.26
+Episodes 3401-3450 | Avg reward:   23.78 | Success rate: 100.0% | Avg delivery steps: 12.22
+Episodes 3451-3500 | Avg reward:   23.11 | Success rate: 100.0% | Avg delivery steps: 16.00
+Episodes 3501-3550 | Avg reward:   22.06 | Success rate:  98.0% | Avg delivery steps: 15.43
+Episodes 3551-3600 | Avg reward:   21.37 | Success rate:  96.0% | Avg delivery steps: 13.52
+Episodes 3601-3650 | Avg reward:   22.99 | Success rate: 100.0% | Avg delivery steps: 14.50
+Episodes 3651-3700 | Avg reward:   23.12 | Success rate: 100.0% | Avg delivery steps: 12.66
+Episodes 3701-3750 | Avg reward:   24.05 | Success rate: 100.0% | Avg delivery steps: 10.62
+Episodes 3751-3800 | Avg reward:   23.99 | Success rate: 100.0% | Avg delivery steps: 10.86
+Episodes 3801-3850 | Avg reward:   21.49 | Success rate:  96.0% | Avg delivery steps: 14.98
+Episodes 3851-3900 | Avg reward:   22.83 | Success rate:  98.0% | Avg delivery steps: 14.06
+Episodes 3901-3950 | Avg reward:   23.94 | Success rate: 100.0% | Avg delivery steps: 12.06
+Episodes 3951-4000 | Avg reward:   23.67 | Success rate: 100.0% | Avg delivery steps: 13.68
+Episodes 4001-4050 | Avg reward:   22.92 | Success rate:  98.0% | Avg delivery steps: 11.61
+Episodes 4051-4100 | Avg reward:   23.34 | Success rate:  98.0% | Avg delivery steps: 9.57
+Episodes 4101-4150 | Avg reward:   23.50 | Success rate: 100.0% | Avg delivery steps: 12.14
+Episodes 4151-4200 | Avg reward:   23.84 | Success rate: 100.0% | Avg delivery steps: 11.04
+Episodes 4201-4250 | Avg reward:   22.93 | Success rate: 100.0% | Avg delivery steps: 12.62
+Episodes 4251-4300 | Avg reward:   22.56 | Success rate:  98.0% | Avg delivery steps: 12.39
+Episodes 4301-4350 | Avg reward:   23.13 | Success rate:  98.0% | Avg delivery steps: 12.43
+Episodes 4351-4400 | Avg reward:   22.28 | Success rate:  96.0% | Avg delivery steps: 13.15
+Episodes 4401-4450 | Avg reward:   23.20 | Success rate:  98.0% | Avg delivery steps: 11.33
+Episodes 4451-4500 | Avg reward:   23.41 | Success rate: 100.0% | Avg delivery steps: 13.44
+Episodes 4501-4550 | Avg reward:   23.63 | Success rate: 100.0% | Avg delivery steps: 13.94
+Episodes 4551-4600 | Avg reward:   21.44 | Success rate:  98.0% | Avg delivery steps: 11.92
+Episodes 4601-4650 | Avg reward:   22.85 | Success rate: 100.0% | Avg delivery steps: 15.00
+Episodes 4651-4700 | Avg reward:   23.75 | Success rate: 100.0% | Avg delivery steps: 11.64
+Episodes 4701-4750 | Avg reward:   23.63 | Success rate: 100.0% | Avg delivery steps: 11.54
+Episodes 4751-4800 | Avg reward:   23.96 | Success rate: 100.0% | Avg delivery steps: 9.56
+Episodes 4801-4850 | Avg reward:   24.03 | Success rate: 100.0% | Avg delivery steps: 9.50
+Episodes 4851-4900 | Avg reward:   23.87 | Success rate: 100.0% | Avg delivery steps: 11.52
+Episodes 4901-4950 | Avg reward:   23.78 | Success rate: 100.0% | Avg delivery steps: 11.90
+Episodes 4951-5000 | Avg reward:   23.77 | Success rate: 100.0% | Avg delivery steps: 12.00

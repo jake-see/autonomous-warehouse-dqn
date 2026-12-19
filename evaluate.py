@@ -21,7 +21,7 @@ env = WarehouseEnv()
 # Load trained model
 model = QNetwork()
 model.load_state_dict(
-    torch.load("warehouse_dqn.pth", map_location="cpu", weights_only=True) # restoring learned parameters from saved checkpoint
+    torch.load("results/fixed/warehouse_dqn.pth", map_location="cpu", weights_only=True) # restoring learned parameters from saved checkpoint
 )
 model.eval()
 
@@ -60,6 +60,6 @@ print(f"Total steps: {info['steps']}")
 print(f"Truncated: {truncated}")
 
 # Save trajectory for visualization
-np.save("evaluation_trajectory.npy", np.array(trajectory))
+np.save("results/fixed/evaluation_trajectory.npy", np.array(trajectory))
 
 env.close()
