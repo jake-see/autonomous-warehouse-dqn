@@ -139,7 +139,7 @@ python train.py
 Training saves the model checkpoint and episode statistics.
 The current training script uses randomized task configurations.
 The original fixed-task training implementation can be found in
-Git commit `ebd0b17`.
+[Git commit `ebd0b17`](https://github.com/jake-see/autonomous-warehouse-dqn/tree/ebd0b17).
 
 Retraining overwrites the corresponding saved training outputs.
 
@@ -148,7 +148,10 @@ Retraining overwrites the corresponding saved training outputs.
 Evaluate the existing trained models using a greedy policy:
 
 ```bash
+# Evaluate the fixed-task model
 python evaluate.py
+
+# Evaluate the randomized model on 200 unseen task configurations
 python evaluate_random.py
 ```
 
@@ -192,6 +195,14 @@ done
 | `test_env.py` | Environment testing |
 | `requirements.txt` | Project dependencies |
 | `results/` | Model checkpoints and experimental outputs |
+
+### Experimental Outputs
+
+The trained model checkpoints, training statistics, evaluation
+summaries, learning curves, and delivery animations are stored in:
+
+- [results/fixed/](results/fixed/) — Fixed-task experiment
+- [results/randomized/](results/randomized/) — Randomized-task experiment
 
 ## Limitations and Future Work
 
