@@ -74,6 +74,20 @@ The first experiment served as a proof of concept to verify that the DQN agent c
 | Overall training success rate | 96.40% | 93.64% |
 | Success rate over final 100 episodes | 98.00% | 100.00% |
 
+### Learning Curves
+
+The delivery success rate improved throughout training in both
+experiments, with the randomized experiment requiring more episodes
+to achieve consistently successful deliveries.
+
+| Fixed Configuration | Randomized Configurations |
+|---|---|
+| ![Fixed success rate](results/fixed/training_success.png) | ![Randomized success rate](results/randomized/training_success.png) |
+
+Additional training reward and delivery efficiency graphs are available
+in the [fixed](results/fixed/) and [randomized](results/randomized/)
+results folders.
+
 ### Greedy Evaluation Results
 
 | Metric | Fixed | Randomized |
