@@ -64,6 +64,8 @@ Two experiments were conducted:
 2. **Randomized configurations:** 5,000 training episodes with
    randomized robot, package, and destination positions.
 
+The first experiment served as a proof of concept to verify that the DQN agent could learn to successfully complete a pickup-and-delivery task. The second experiment tested whether the agent could generalize to previously unseen task configurations rather than simply learning a single fixed route.
+
 ### Training Results
 
 | Metric | Fixed | Randomized |
